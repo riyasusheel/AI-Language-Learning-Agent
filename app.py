@@ -2,12 +2,54 @@ import streamlit as st
 from ai_agent import generate_vocabulary, correct_grammar, conversation_reply, generate_quiz
 from database import save_vocabulary, get_vocabulary, save_progress, get_progress
 
-# Page settings
+
 st.set_page_config(
     page_title="AI Language Learning Agent",
-    page_icon="📚",
+    page_icon="🌍",
     layout="wide"
 )
+
+st.markdown("""
+<style>
+
+.main {
+    background-color: #f7f9fc;
+}
+
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+h1 {
+    font-size: 42px !important;
+}
+
+h2 {
+    font-size: 30px !important;
+}
+
+h3 {
+    font-size: 22px !important;
+}
+
+.stButton > button {
+    border-radius: 10px;
+    padding: 0.6rem 1.2rem;
+    font-weight: 600;
+}
+
+.stTextInput input,
+.stTextArea textarea {
+    border-radius: 10px;
+}
+
+.stSelectbox > div {
+    border-radius: 10px;
+}
+
+</style>
+""", unsafe_allow_html=True)
 
 # Title
 st.title("📚 AI Language Learning Agent")
@@ -16,42 +58,296 @@ st.write("Your personal AI-powered English language learning assistant.")
 st.divider()
 
 # Sidebar
-st.sidebar.title("📖 Learning Menu")
 
-option = st.sidebar.radio(
-    "Choose a section:",
-    [
-        "🏠 Home",
-        "📚 Vocabulary",
-        "💬 Conversation",
-        "✍️ Grammar Correction",
-        "🧠 Quiz",
-        "📊 Progress"
-    ]
-)
+with st.sidebar:
+
+    st.markdown("""
+    <style>
+
+    /* Sidebar background */
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #111827 0%, #1e293b 100%);
+    }
+
+    [data-testid="stSidebar"] * {
+        color: white;
+    }
+
+    /* App logo */
+    .logo-box {
+        text-align: center;
+        padding: 10px 0 25px 0;
+    }
+
+    .logo-icon {
+        font-size: 48px;
+        margin-bottom: 5px;
+    }
+
+    .logo-title {
+        font-size: 25px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .logo-subtitle {
+        font-size: 13px;
+        color: #cbd5e1 !important;
+        margin-top: 5px;
+    }
+
+    /* Navigation heading */
+    .nav-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: #94a3b8 !important;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin: 10px 0 10px 5px;
+    }
+
+    /* Radio buttons */
+    [data-testid="stSidebar"] .stRadio > div {
+        gap: 8px;
+    }
+
+    [data-testid="stSidebar"] .stRadio label {
+        background: transparent;
+        border-radius: 12px;
+        padding: 9px 12px;
+        transition: 0.2s;
+    }
+
+    [data-testid="stSidebar"] .stRadio label:hover {
+        background-color: rgba(255,255,255,0.10);
+    }
+
+    /* Hide radio circles */
+    [data-testid="stSidebar"] .stRadio div[role="radiogroup"] > label > div:first-child {
+        display: none;
+    }
+
+    /* Bottom card */
+    .sidebar-card {
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.10);
+        border-radius: 14px;
+        padding: 15px;
+        margin-top: 25px;
+        text-align: center;
+    }
+
+    .sidebar-card-title {
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .sidebar-card-text {
+        font-size: 12px;
+        color: #cbd5e1 !important;
+        margin-top: 5px;
+    }
+
+    </style>
+    """, unsafe_allow_html=True)
+
+
+    # Logo
+    st.markdown("""
+    <div class="logo-box">
+        <div class="logo-icon">📚</div>
+        <div class="logo-title">LinguaAI</div>
+        <div class="logo-subtitle">Your Personal AI English Tutor</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+
+    # Navigation
+    st.markdown(
+        '<div class="nav-title">Learning</div>',
+        unsafe_allow_html=True
+    )
+
+    option = st.radio(
+        "Navigation",
+        [
+            "🏠  Home",
+            "📚  Vocabulary",
+            "✏️  Grammar Correction",
+            "💬  Conversation",
+            "🧠  Quiz",
+            "📊  Progress"
+        ],
+        label_visibility="collapsed"
+    )
+
+
+    # Bottom information card
+    st.markdown("""
+    <div class="sidebar-card">
+        <div class="sidebar-card-title">
+            🤖 AI-Powered Learning
+        </div>
+        <div class="sidebar-card-text">
+            Learn vocabulary, practise conversations,
+            improve grammar and test your skills.
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
 # Home
-if option == "🏠 Home":
-    st.header("Welcome! 👋")
-    st.write(
-        "Improve your English through vocabulary, conversation, "
-        "grammar practice and quizzes."
-    )
+# Home
+# Home
+if option == "🏠  Home":
+
+    st.markdown("""
+    <style>
+    .hero {
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        padding: 40px;
+        border-radius: 24px;
+        color: white;
+        margin-bottom: 30px;
+    }
+
+    .hero-small {
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    .hero-title {
+        font-size: 42px;
+        font-weight: 800;
+        margin-top: 15px;
+    }
+
+    .hero-subtitle {
+        font-size: 25px;
+        font-weight: 600;
+        margin-top: 5px;
+    }
+
+    .hero-text {
+        font-size: 17px;
+        margin-top: 20px;
+    }
+    .feature-card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    border: 1px solid #e5e7eb;
+    min-height: 170px;
+    }
+
+    .feature-icon {
+    font-size: 35px;
+    }
+  
+    .feature-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 10px;
+    }
+
+    .feature-text {
+    color: #6b7280;
+    margin-top: 8px;
+    font-size: 14px;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
+    st.markdown("""
+    <div class="hero">
+        <div class="hero-small">🤖 AI LANGUAGE LEARNING</div>
+        <div class="hero-title">Improve your English.</div>
+        <div class="hero-subtitle">One conversation at a time.</div>
+        <div class="hero-text">
+            Learn vocabulary, practise conversations,
+            improve grammar and test your English
+            with your personal AI tutor.
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown("## ✨ What would you like to practise?")
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.markdown("""
+        <div class="feature-card">
+            <div class="feature-icon">📚</div>
+            <div class="feature-title">Vocabulary</div>
+            <div class="feature-text">
+                Discover useful English words and build your vocabulary.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with col2:
+        st.markdown("""
+        <div class="feature-card">
+            <div class="feature-icon">💬</div>
+            <div class="feature-title">Conversation</div>
+            <div class="feature-text">
+                Practise real-life conversations with your AI tutor.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with col3:
+        st.markdown("""
+        <div class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <div class="feature-title">AI Quiz</div>
+            <div class="feature-text">
+                Test your vocabulary and improve your English skills.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.markdown("<br>", unsafe_allow_html=True)
 
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        st.info("📚\n\n**Daily Vocabulary**\n\nLearn new English words every day.")
+        st.markdown("""
+        <div class="feature-card">
+            <div class="feature-icon">✏️</div>
+            <div class="feature-title">Grammar</div>
+            <div class="feature-text">
+                Get instant AI-powered grammar corrections and explanations.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
 
     with col2:
-        st.info("💬\n\n**AI Conversation**\n\nPractice English through conversations.")
+        st.markdown("""
+        <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <div class="feature-title">Track Progress</div>
+            <div class="feature-text">
+                Keep track of your vocabulary, quizzes and learning progress.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
 
     with col3:
-        st.info("✍️\n\n**Grammar Correction**\n\nImprove your sentences with instant feedback.")
+        st.markdown("""
+        <div class="feature-card">
+            <div class="feature-icon">🌱</div>
+            <div class="feature-title">Keep Improving</div>
+            <div class="feature-text">
+                Practise regularly and become more confident in English.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
 
-# Vocabulary
-# Vocabulary
-elif option == "📚 Vocabulary":
+    
+
+                
+elif option == "📚  Vocabulary":
     st.header("📚 Daily Vocabulary")
     st.write("Learn new English words generated by your AI tutor.")
 
@@ -104,7 +400,7 @@ elif option == "📚 Vocabulary":
 
 # Conversation
 # Conversation
-elif option == "💬 Conversation":
+elif option == "💬  Conversation":
     st.header("💬 AI Conversation Practice")
 
     st.write("Practice English through real-life conversations with your AI tutor.")
@@ -144,7 +440,7 @@ elif option == "💬 Conversation":
 
 # Grammar
 # Grammar Correction
-elif option == "✏️ Grammar Correction":
+elif option == "✏️  Grammar Correction":
     st.header("✏️ AI Grammar Correction")
 
     st.write("Enter an English sentence and let your AI tutor check it.")
@@ -171,7 +467,7 @@ elif option == "✏️ Grammar Correction":
                 st.write(result)
 
 # Quiz
-elif option == "🧠 Quiz":
+elif option == "🧠  Quiz":
     st.header("🧠 AI Vocabulary Quiz")
 
     st.write("Test your English vocabulary with an AI-generated question.")
@@ -259,7 +555,7 @@ elif option == "🧠 Quiz":
 
 
 # Progress
-elif option == "📊 Progress":
+elif option == "📊  Progress":
     st.header("📊 Learning Progress")
 
     words = get_vocabulary()
